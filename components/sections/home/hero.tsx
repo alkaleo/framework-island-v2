@@ -18,7 +18,7 @@ export function Hero({ className }: HeroProps) {
           className="hero-city pointer-events-none absolute inset-x-0 bottom-20 h-200 overflow-hidden md:hidden"
         >
           <Image
-            src="/images/hero/hero-city.webp"
+            src="/images/hero/hero-city-3x.webp"
             alt=""
             fill
             priority
@@ -34,10 +34,10 @@ export function Hero({ className }: HeroProps) {
         >
           <div className="w-full max-w-1300">
             <Image
-              src="/images/hero/hero-city.webp"
+              src="/images/hero/hero-city-3x.webp"
               alt=""
-              width={1600}
-              height={400}
+              width={3900}
+              height={900}
               className="w-full object-contain object-bottom"
               priority
             />
