@@ -1,0 +1,28 @@
+# Framework Island
+
+> Venture studio building AI-powered companies on shared infrastructure.
+
+## About
+Framework Island creates and scales ventures using a common foundation of technology, frameworks, and culture. We specialize in AI-native operating systems for niche verticals.
+
+Framework Island is not exactly an agency, a venture studio, or a fund — it borrows from all three. An agency generates cash and operating infrastructure but usually creates no long-term equity value. A venture studio creates equity but can spend years building without knowing whether that equity becomes meaningful. A fund gives portfolio exposure but far less control over what actually gets built. Framework Island combines services-driven cash flow and reusable capability-building with venture building that converts those capabilities into equity, so no single company has to carry the entire outcome.
+
+## Pages
+- [Home](https://frameworkisland.com/): Overview of the venture studio model
+- [Platform](https://frameworkisland.com/platform): Shared technology, operations, and culture layer
+- [Ventures](https://frameworkisland.com/ventures): Portfolio companies — Skywolf (legislative intelligence) and TradeJoy (trade association OS)
+- [Company](https://frameworkisland.com/company): Team, mission, and culture
+- [Groundwork](https://frameworkisland.com/groundwork): AI-native operating infrastructure for founder-led companies
+- [Resources](https://frameworkisland.com/resources): Blog posts and templates
+- [The Framework Island Experiment](https://frameworkisland.com/resources/blog/the-framework-island-experiment): Founder's explanation of the agency/studio/fund model, equity terms, and long-term thesis
+- [Contact](https://frameworkisland.com/contact): Partnership inquiries
+
+## Key Facts
+- Focus: AI-native venture building
+- Model: Shared infrastructure across portfolio companies (technology, operations, culture)
+- Ventures: Skywolf (legislative intelligence SaaS), TradeJoy (trade association operating system)
+- Services: Product development, AI implementation, operational systems
+- Equity: Framework Island takes 5%-49% equity depending on the venture, funding or subsidizing product, tech, and business-development infrastructure in exchange
+- First milestone for a venture: roughly $1M ARR with strong retention and continued growth, after which Framework Island transfers more decision-making to the venture's own full-time team
+- Ideal clients/partners: founder-led, growing quickly, operationally complex, systems-oriented companies looking for leverage rather than another disconnected tool
+- Key business drivers: innovation portfolio efficiency, time-to-market acceleration (implementations can move from kickoff to deployment in weeks via 250+ prebuilt components and 30+ internal frameworks), operational risk reduction (new ventures build on already-proven infrastructure instead of starting from zero), early revenue acceleration, cross-venture development efficiency, founder talent attraction, regulated and civic market access

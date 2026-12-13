@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* =========================
+   TOKENS
+========================= */
+
+@theme {
+  /* FONTS */
+  --font-sans: 'Lexend', sans-serif;
+
+  /* COLORS */
+  --color-text-primary: #151413;
+  --color-text-secondary: #575757;
+
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #faf9f4;
+
+  --color-brand-primary: #006875;
+  --color-brand-secondary: #e95900;
+
+  --color-border: #d5d3cb;
+
+  /* RADIUS */
+  --radius-4: 4px;
+  --radius-xxs: 8px;
+  --radius-xs: 12px;
+  --radius-sm: 16px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-full: 999px;
+
+
+  /* SPACING */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-52: 52px;
+  --spacing-56: 56px;
+  --spacing-60: 60px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-100: 100px;
+
+  /* clean scale from 120 → 700 */
+  --spacing-120: 120px;
+  --spacing-140: 140px;
+  --spacing-160: 160px;
+  --spacing-180: 180px;
+  --spacing-200: 200px;
+  --spacing-220: 220px;
+  --spacing-240: 240px;
+  --spacing-260: 260px;
+  --spacing-280: 280px;
+  --spacing-300: 300px;
+  --spacing-320: 320px;
+  --spacing-340: 340px;
+  --spacing-360: 360px;
+  --spacing-380: 380px;
+  --spacing-400: 400px;
+  --spacing-420: 420px;
+  --spacing-440: 440px;
+  --spacing-460: 460px;
+  --spacing-480: 480px;
+  --spacing-500: 500px;
+  --spacing-520: 520px;
+  --spacing-540: 540px;
+  --spacing-560: 560px;
+  --spacing-580: 580px;
+  --spacing-600: 600px;
+  --spacing-620: 620px;
+  --spacing-640: 640px;
+  --spacing-660: 660px;
+  --spacing-680: 680px;
+  --spacing-700: 700px;
+  /* Article / resource detail prose and related grid (720px column) */
+  --spacing-720: 720px;
+  --spacing-880: 880px;
+
+  /* CONTAINERS */
+  --container-1600: 1600px;
+  --container-1300: 1300px;
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   BASE
+========================= */
+
+@layer base {
+  body {
+    @apply bg-surface-primary text-text-primary font-sans;
+  }
+}
+
+/* =========================
+   TYPOGRAPHY (RESPONSIVE)
+========================= */
+
+@layer utilities {
+  /* DISPLAY */
+  .text-display {
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 300;
+  }
+
+  /* HEADINGS */
+  .text-h1 {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 300;
+  }
+
+  .text-h2 {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 300;
+  }
+
+  .text-h3 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 300;
+  }
+
+  .text-h4 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 300;
+  }
+
+  /* BODY */
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 300;
+  }
+
+  .text-body-md {
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 300;
+  }
+
+  .text-body-sm {
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 300;
+  }
+
+  .text-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+
+  /* =========================
+     DESKTOP OVERRIDE
+  ========================= */
+
+  @media (min-width: 768px) {
+    .text-display {
+      font-size: 64px;
+      line-height: 80px;
+    }
+
+    .text-h1 {
+      font-size: 56px;
+      line-height: 64px;
+    }
+
+    .text-h2 {
+      font-size: 40px;
+      line-height: 52px;
+    }
+
+    .text-h3 {
+      font-size: 28px;
+      line-height: 36px;
+    }
+
+    .text-h4 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  /*
+   * Company Mission scroll reveal: JS sets --mission-reveal (0–1) only.
+   * Colors come from Tailwind on the overlay (text-border) and base (text-text-primary).
+   */
+  .mission-text-reveal-overlay {
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black calc((1 - var(--mission-reveal, 0)) * 100%),
+      transparent calc((1 - var(--mission-reveal, 0)) * 100%)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      black calc((1 - var(--mission-reveal, 0)) * 100%),
+      transparent calc((1 - var(--mission-reveal, 0)) * 100%)
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 180s linear infinite;
+}
+
+.ticker-track {
+  animation-name: ticker-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--ticker-duration-mobile, var(--ticker-duration, 140s));
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .ticker-track {
+    animation-duration: var(--ticker-duration, 140s);
+  }
+
+  .ticker-root:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+

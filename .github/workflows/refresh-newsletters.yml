@@ -1,0 +1,36 @@
+name: Refresh newsletters
+
+# This site is a static export (output: "export" in next.config.ts), so the
+# FilterFM Substack feed is only fetched at build time (see lib/substack.ts)
+# and baked into the static HTML. To keep the newsletters section current,
+# this workflow periodically pings the host's deploy hook to trigger a fresh
+# build + deploy, which re-fetches the feed.
+#
+# Setup:
+#   1. Create a deploy/build hook in your host:
+#        Netlify:         Site settings -> Build & deploy -> Build hooks
+#        Cloudflare Pages: Settings -> Builds & deployments -> Deploy hooks
+#   2. Add the hook URL as a repository secret named DEPLOY_HOOK_URL:
+#        GitHub repo -> Settings -> Secrets and variables -> Actions -> New secret
+
+on:
+  schedule:
+    # Off the top of the hour, since :00 crons are the most congested slot
+    # on GitHub's shared runners and the most likely to be delayed/dropped.
+    - cron: "17 13 * * *" # once a day, ~1:17pm UTC
+  workflow_dispatch: {}
+
+jobs:
+  trigger-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger deploy hook
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::error::DEPLOY_HOOK_URL secret is not set. See workflow comments for setup steps."
+            exit 1
+          fi
+          curl -fsS -X POST --retry 3 --retry-delay 5 "$DEPLOY_HOOK_URL"
