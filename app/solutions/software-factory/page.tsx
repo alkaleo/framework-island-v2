@@ -9,7 +9,7 @@ export const metadata = pageMetadata(href)
 export default function Page() {
   return (
     <SectionPage href={href}>
-      <Directory title="From request to release" items={factory} />
+      <Directory visual="process" title="From request to release" items={factory} />
       <PlatformCodeLayer />
     </SectionPage>
   )

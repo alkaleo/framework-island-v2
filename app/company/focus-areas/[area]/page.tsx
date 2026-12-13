@@ -23,7 +23,7 @@ export default async function Page({ params }: Props) {
   const area = await resolveArea(params)
   return (
     <SectionPage href={area.href}>
-      <Directory title="Example workflows"
+      <Directory visual={area.visual} title="Example workflows"
         items={area.examples.map(([label, description]) => ({ label, description }))} />
       <Directory title="Explore solutions" items={products} />
     </SectionPage>

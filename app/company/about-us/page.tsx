@@ -11,7 +11,7 @@ export default function Page() {
     <SectionPage href={href}>
       <CompanyMission />
       <CompanyPrinciples />
-      <Directory title="How we work" items={company.filter(item => item.href !== href)} />
+      <Directory covers={["studio", "agency", "focus", "team"]} title="How we work" items={company.filter(item => item.href !== href)} />
     </SectionPage>
   )
 }

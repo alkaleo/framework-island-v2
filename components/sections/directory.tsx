@@ -1,19 +1,36 @@
 import { SideCard } from "@/components/cards/side-card"
+import { VisualPlaceholder, type VisualKey } from "@/components/blocks/visual-placeholder"
 import type { Destination } from "@/lib/site-map"
+import { cn } from "@/lib/utils"
 
 type Entry = Pick<Destination, "label" | "description"> & { href?: string }
+type DirectoryProps = {
+  title: string
+  items: readonly Entry[]
+  visual?: VisualKey
+  covers?: readonly VisualKey[]
+}
 
-export function Directory({ title, items }: { title: string; items: readonly Entry[] }) {
+export function Directory({ title, items, visual, covers }: DirectoryProps) {
   return (
     <section className="w-full px-20 py-48 md:px-60 md:py-120">
       <div className="flex flex-col gap-32 md:gap-40">
         <h2 className="text-h2 text-text-primary">{title}</h2>
         <div className="grid grid-cols-1 gap-32 md:grid-cols-2 md:gap-40">
-          {items.map(({ label, description, href }) => (
-            <SideCard key={label} title={label} description={description}
-              className="border-t border-border pt-24"
-              href={href} ctaLabel={href ? `Explore ${label}` : undefined} />
-          ))}
+          {visual && <VisualPlaceholder visual={visual} tall />}
+          <div className={visual ? "flex flex-col justify-center gap-24" : "contents"}>
+            {items.map(({ label, description, href }, index) => {
+              const cover = covers?.[index]
+              return (
+                <div key={label} className="flex min-w-0 flex-col gap-20">
+                  {cover && <VisualPlaceholder visual={cover} warm={index % 2 === 1} />}
+                  <SideCard title={label} description={description}
+                    className={cn(!cover && (!visual || index > 0) ? "border-t border-border pt-24" : undefined)}
+                    href={href} ctaLabel={href ? `Explore ${label}` : undefined} />
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

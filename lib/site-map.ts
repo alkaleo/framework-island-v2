@@ -16,6 +16,7 @@ export const products = [
 
 export const areas = [
   {
+    visual: "govtech",
     label: "GovTech", href: "/company/focus-areas/govtech",
     description: "Help public service teams follow a request from the first submission to a decision residents can understand.",
     examples: [
@@ -25,6 +26,7 @@ export const areas = [
     ],
   },
   {
+    visual: "insurance",
     label: "Insurance", href: "/company/focus-areas/insurance",
     description: "Give brokers and claims teams a clearer view of submissions, supporting documents and open questions.",
     examples: [
@@ -34,6 +36,7 @@ export const areas = [
     ],
   },
   {
+    visual: "care",
     label: "Elder Care", href: "/company/focus-areas/elder-care",
     description: "Make the daily coordination between care teams, administrators and families easier to follow.",
     examples: [
@@ -43,6 +46,7 @@ export const areas = [
     ],
   },
   {
+    visual: "makers",
     label: "Maker Spaces", href: "/company/focus-areas/maker-spaces",
     description: "Connect membership, training and equipment bookings so makers can plan their time in the workshop.",
     examples: [

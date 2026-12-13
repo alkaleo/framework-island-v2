@@ -9,7 +9,7 @@ export const metadata = pageMetadata(href)
 export default function Page() {
   return (
     <SectionPage href={href}>
-      <Directory title="How an answer earns trust" items={knowledge} />
+      <Directory visual="knowledge" title="How an answer earns trust" items={knowledge} />
       <Directory title="Explore related work" items={resources.filter(item => item.href === "/resources/case-studies" || item.href === "/resources/checklists")} />
     </SectionPage>
   )

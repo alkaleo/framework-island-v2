@@ -8,7 +8,7 @@ export const metadata = pageMetadata(href)
 export default function Page() {
   return (
     <SectionPage href={href}>
-      <Directory title="What does your team need?" items={products} />
+      <Directory covers={["factory", "knowledge"]} title="What does your team need?" items={products} />
       <Implementation />
     </SectionPage>
   )

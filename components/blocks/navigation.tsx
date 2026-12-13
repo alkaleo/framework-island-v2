@@ -131,7 +131,7 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
             />
           </Link>
 
-          <div className="hidden lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:items-center lg:gap-64">
+          <div className="hidden lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:items-center">
             <NavigationLinks links={navigationItems} />
           </div>
 
@@ -198,7 +198,7 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
                 : "-translate-y-3 opacity-0"
             )}
           >
-            <nav aria-label="Mobile menu links" className="flex shrink-0 flex-col items-center gap-32 pt-40">
+            <nav aria-label="Mobile menu links" className="flex shrink-0 flex-col items-center gap-20 pt-32">
               <NavigationLinks mobile key={String(mobileMenuOpen)} links={navigationItems} onNavigate={closeMobileMenu} />
             </nav>
 
