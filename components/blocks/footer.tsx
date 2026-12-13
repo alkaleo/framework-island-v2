@@ -1,5 +1,6 @@
 "use client"
 
+import { home, groups, contact } from "@/lib/site-map"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -155,7 +156,7 @@ export function Footer({ className }: FooterProps) {
                 </p>
 
                 <ul className="flex flex-col gap-20 md:gap-16">
-                  {footerQuickLinks.map((item) => (
+                  {(isGroundwork ? footerQuickLinks : [home, ...groups, contact]).map((item) => (
                     <li key={item.href}>
                       <TextLink href={item.href}>{item.label}</TextLink>
                     </li>

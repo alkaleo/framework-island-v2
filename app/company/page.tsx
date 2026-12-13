@@ -1,3 +1,5 @@
+import { Directory } from "@/components/sections/directory"
+import { company } from "@/lib/site-map"
 import type { Metadata } from "next"
 import { Footer } from "@/components/blocks/footer"
 import { FooterBottom } from "@/components/blocks/footer-bottom"
@@ -26,6 +28,8 @@ export default function CompanyPage() {
           imageSrc="/images/hero/hero-company.webp"
           imageAlt="Etched ring illustration for company"
         />
+
+        <Directory title="Explore the company" items={company} />
 
         <CompanyMission />
 

@@ -8,7 +8,8 @@ import { Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { IconButton } from "@/components/ui/icon-button"
-import { TextLink } from "@/components/ui/link"
+import { NavigationLinks } from "./navigation-links"
+import { contact } from "@/lib/site-map"
 import { cn } from "@/lib/utils"
 
 type NavigationItem = {
@@ -19,14 +20,6 @@ type NavigationItem = {
 type NavigationProps = {
   className?: string
 }
-
-const defaultNavigationItems: NavigationItem[] = [
-  { label: "home", href: "/" },
-  { label: "ventures", href: "/ventures" },
-  { label: "groundwork", href: "/groundwork" },
-  { label: "company", href: "/company" },
-  { label: "resources", href: "/resources" },
-]
 
 const groundworkNavigationItems: NavigationItem[] = [
   { label: "framework island", href: "/" },
@@ -58,12 +51,16 @@ const mobileMenuImage = {
   alt: "",
 } as const
 
-export function Navigation({ className }: NavigationProps) {
+export function Navigation(props: NavigationProps) {
   const pathname = usePathname()
+  return <NavigationContent key={pathname} pathname={pathname} {...props} />
+}
+
+function NavigationContent({ className, pathname }: NavigationProps & { pathname: string }) {
   const isGroundwork = pathname === "/groundwork"
   const navigationItems = isGroundwork
     ? groundworkNavigationItems
-    : defaultNavigationItems
+    : undefined
   const logo = isGroundwork ? groundworkLogo : defaultLogo
 
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
@@ -76,10 +73,6 @@ export function Navigation({ className }: NavigationProps) {
   const toggleMobileMenu = React.useCallback(() => {
     setMobileMenuOpen((current) => !current)
   }, [])
-
-  React.useEffect(() => {
-    setMobileMenuOpen(false)
-  }, [pathname])
 
   React.useEffect(() => {
     const image = new window.Image()
@@ -139,28 +132,19 @@ export function Navigation({ className }: NavigationProps) {
           </Link>
 
           <div className="hidden lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:items-center lg:gap-64">
-            {navigationItems.map((item) => (
-              <TextLink
-                key={item.href}
-                href={item.href}
-                size="small"
-                aria-label={`Go to ${item.label}`}
-              >
-                {item.label}
-              </TextLink>
-            ))}
+            <NavigationLinks links={navigationItems} />
           </div>
 
           <div className="hidden lg:absolute lg:right-60 lg:top-1/2 lg:flex lg:-translate-y-1/2">
             <Button
-              href="/contact"
+              href={contact.href}
               size="small"
               variant="fill"
-              aria-label="Get in touch"
+              aria-label={isGroundwork ? "Get in touch" : contact.label}
               ctaName="contact"
               ctaLocation="navigation_desktop"
             >
-              Get in Touch
+              {isGroundwork ? "Get in Touch" : contact.label}
             </Button>
           </div>
 
@@ -208,29 +192,19 @@ export function Navigation({ className }: NavigationProps) {
 
           <div
             className={cn(
-              "relative z-10 flex h-full min-h-0 flex-col px-20 pb-220 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "relative z-10 flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain px-20 pb-220 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               mobileMenuOpen
                 ? "translate-y-0 opacity-100"
                 : "-translate-y-3 opacity-0"
             )}
           >
-            <nav aria-label="Mobile menu links" className="flex flex-col items-center gap-32 pt-40">
-              {navigationItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMobileMenu}
-                  tabIndex={mobileMenuOpen ? 0 : -1}
-                  className="cursor-pointer text-center text-h3 text-text-secondary transition-colors hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-primary"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <nav aria-label="Mobile menu links" className="flex shrink-0 flex-col items-center gap-32 pt-40">
+              <NavigationLinks mobile key={String(mobileMenuOpen)} links={navigationItems} onNavigate={closeMobileMenu} />
             </nav>
 
             <div className="mt-48 w-full shrink-0">
               <Button
-                href="/contact"
+                href={contact.href}
                 size="large"
                 variant="fill"
                 className="w-full"
@@ -239,7 +213,7 @@ export function Navigation({ className }: NavigationProps) {
                 ctaName="contact"
                 ctaLocation="navigation_mobile"
               >
-                Get in Touch
+                {isGroundwork ? "Get in Touch" : contact.label}
               </Button>
             </div>
           </div>

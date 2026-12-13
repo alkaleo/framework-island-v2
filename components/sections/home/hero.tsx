@@ -105,22 +105,22 @@ export function Hero({ className }: HeroProps) {
               size="large"
               variant="fill"
               className="whitespace-nowrap"
-              href="/platform"
+              href="/solutions"
               ctaName="get_started"
               ctaLocation="homepage_hero"
             >
-              Explore the Platform
+              Explore Solutions
             </Button>
 
             <Button
               size="large"
               variant="stroke"
               className="whitespace-nowrap"
-              href="/ventures"
+              href="/company/studio"
               ctaName="ventures"
               ctaLocation="homepage_hero"
             >
-              View Ventures
+              Explore the Studio
             </Button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { sections } from "@/lib/site-map"
 import type { MetadataRoute } from "next"
 
 import {
@@ -34,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/groundwork`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/resources`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    ...sections.map(({ href }) => ({ url: baseUrl + href })),
     ...blogEntries,
     ...templateEntries,
     { url: `${baseUrl}/privacy-policy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },

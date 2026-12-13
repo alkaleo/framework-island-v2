@@ -1,3 +1,5 @@
+import { Directory } from "@/components/sections/directory"
+import { resources } from "@/lib/site-map"
 import type { Metadata } from "next"
 
 import { Footer } from "@/components/blocks/footer"
@@ -28,6 +30,8 @@ export default async function ResourcesPage() {
           imageSrc="/images/hero/hero-resources.webp"
           imageAlt="Technical compass illustration for resources"
         />
+
+        <Directory title="Browse by format" items={resources} />
 
         <ResourcesTabs newsletters={newsletters} />
 

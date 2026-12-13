@@ -14,6 +14,7 @@ import {
 
 type ResourcesTabsProps = {
   className?: string
+  only?: "guides" | "blog" | "case-studies" | "newsletters"
   newsletters: FilterFmPost[]
 }
 
@@ -45,78 +46,122 @@ function GuideCover({
   )
 }
 
-export function ResourcesTabs({ className, newsletters }: ResourcesTabsProps) {
+export function ResourcesTabs({ className, newsletters, only }: ResourcesTabsProps) {
   return (
     <section className={cn("w-full px-20 py-48 md:px-60 md:py-120", className)}>
       <div className="flex w-full flex-col gap-48 md:gap-80">
-        <div id="guides" className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40">
-          <h2 className="text-h4 text-brand-primary">guides</h2>
-          <div className={gridClass}>
-            {resourcesGuideItems.map((item) => {
-              const cover = (
-                <GuideCover imageSrc={item.imageSrc} imageAlt={item.imageAlt} />
-              )
-
-              if (!item.href) {
-                return <div key={item.slug}>{cover}</div>
-              }
-
-              return (
-                <a
-                  key={item.slug}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cardLinkClass}
-                >
-                  {cover}
-                </a>
-              )
-            })}
-          </div>
-        </div>
-
-        <div
-          id="case-studies"
-          className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
-        >
-          <h2 className="text-h4 text-brand-primary">case studies</h2>
-          {resourcesCaseStudyItems.length > 0 ? (
+        {(!only || only === "guides") && (
+          <div id="guides" className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40">
+            <h2 className="text-h4 text-brand-primary">guides</h2>
             <div className={gridClass}>
-              {resourcesCaseStudyItems.map((item) => (
-                <a
-                  key={item.slug}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cardLinkClass}
-                >
+              {resourcesGuideItems.map((item) => {
+                const cover = (
                   <GuideCover imageSrc={item.imageSrc} imageAlt={item.imageAlt} />
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p className="text-body-lg text-text-secondary">
-              Case studies will appear here soon.
-            </p>
-          )}
-        </div>
+                )
 
-        <div
-          id="newsletters"
-          className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
-        >
-          <h2 className="text-h4 text-brand-primary">newsletters</h2>
-          {newsletters.length > 0 ? (
-            <div className={gridClass}>
-              {newsletters.map((item) => (
+                if (!item.href) {
+                  return <div key={item.slug}>{cover}</div>
+                }
+
+                return (
+                  <a
+                    key={item.slug}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardLinkClass}
+                  >
+                    {cover}
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {(!only || only === "case-studies") && (
+          <div
+            id="case-studies"
+            className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
+          >
+            <h2 className="text-h4 text-brand-primary">case studies</h2>
+            {resourcesCaseStudyItems.length > 0 ? (
+              <div className={gridClass}>
+                {resourcesCaseStudyItems.map((item) => (
+                  <a
+                    key={item.slug}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardLinkClass}
+                  >
+                    <GuideCover imageSrc={item.imageSrc} imageAlt={item.imageAlt} />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="text-body-lg text-text-secondary">
+                Case studies will appear here soon.
+              </p>
+            )}
+          </div>
+        )}
+
+        {(!only || only === "newsletters") && (
+          <div
+            id="newsletters"
+            className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
+          >
+            <h2 className="text-h4 text-brand-primary">newsletters</h2>
+            {newsletters.length > 0 ? (
+              <div className={gridClass}>
+                {newsletters.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardLinkClass}
+                  >
+                    <ContentCard
+                      variant="blog"
+                      className="w-full"
+                      imageSrc={item.imageSrc}
+                      imageAlt={item.imageAlt}
+                      date={item.date}
+                      author={item.author}
+                      title={item.title}
+                      description={item.description}
+                    />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="text-body-lg text-text-secondary">
+                Newsletter issues will appear here.{" "}
                 <a
-                  key={item.href}
-                  href={item.href}
+                  href="https://filterfm.substack.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cardLinkClass}
+                  className="text-brand-primary underline-offset-4 hover:underline"
                 >
+                  Read FilterFM on Substack
+                </a>
+                .
+              </p>
+            )}
+          </div>
+        )}
+
+        {(!only || only === "blog") && (
+          <div
+            id="blog"
+            className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
+          >
+            <h2 className="text-h4 text-brand-primary">blogs</h2>
+            <div className={gridClass}>
+              {resourcesBlogItems.map((item) => (
+                <Link key={item.slug} href={item.href} className={cardLinkClass}>
                   <ContentCard
                     variant="blog"
                     className="w-full"
@@ -127,47 +172,11 @@ export function ResourcesTabs({ className, newsletters }: ResourcesTabsProps) {
                     title={item.title}
                     description={item.description}
                   />
-                </a>
+                </Link>
               ))}
             </div>
-          ) : (
-            <p className="text-body-lg text-text-secondary">
-              Newsletter issues will appear here.{" "}
-              <a
-                href="https://filterfm.substack.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand-primary underline-offset-4 hover:underline"
-              >
-                Read FilterFM on Substack
-              </a>
-              .
-            </p>
-          )}
-        </div>
-
-        <div
-          id="blog"
-          className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
-        >
-          <h2 className="text-h4 text-brand-primary">blogs</h2>
-          <div className={gridClass}>
-            {resourcesBlogItems.map((item) => (
-              <Link key={item.slug} href={item.href} className={cardLinkClass}>
-                <ContentCard
-                  variant="blog"
-                  className="w-full"
-                  imageSrc={item.imageSrc}
-                  imageAlt={item.imageAlt}
-                  date={item.date}
-                  author={item.author}
-                  title={item.title}
-                  description={item.description}
-                />
-              </Link>
-            ))}
           </div>
-        </div>
+        )}
       </div>
     </section>
   )
