@@ -75,11 +75,6 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
   }, [])
 
   React.useEffect(() => {
-    const image = new window.Image()
-    image.src = mobileMenuImage.src
-  }, [])
-
-  React.useEffect(() => {
     if (!mobileMenuOpen) return
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -192,22 +187,22 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
 
           <div
             className={cn(
-              "relative z-10 flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain px-20 pb-220 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "relative z-10 flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain px-20 pb-20 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
               mobileMenuOpen
                 ? "translate-y-0 opacity-100"
                 : "-translate-y-3 opacity-0"
             )}
           >
-            <nav aria-label="Mobile menu links" className="flex shrink-0 flex-col items-center gap-20 pt-32">
+            <nav aria-label="Mobile menu links" className="flex shrink-0 flex-col items-center gap-8 pt-20">
               <NavigationLinks mobile key={String(mobileMenuOpen)} links={navigationItems} onNavigate={closeMobileMenu} />
             </nav>
 
-            <div className="mt-48 w-full shrink-0">
+            <div className="mt-24 w-full shrink-0">
               <Button
                 href={contact.href}
                 size="large"
                 variant="fill"
-                className="w-full"
+                className="w-full!"
                 tabIndex={mobileMenuOpen ? 0 : -1}
                 onClick={closeMobileMenu}
                 ctaName="contact"
@@ -216,22 +211,15 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
                 {isGroundwork ? "Get in Touch" : contact.label}
               </Button>
             </div>
-          </div>
-
-          <div
-            className={cn(
-              "pointer-events-none absolute inset-x-0 bottom-20 h-200 overflow-hidden transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-              mobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-            )}
-          >
-            <Image
-              src={mobileMenuImage.src}
-              alt={mobileMenuImage.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-bottom"
-            />
+            <div className="relative mt-auto h-160 shrink-0">
+              <Image
+                src={mobileMenuImage.src}
+                alt={mobileMenuImage.alt}
+                fill
+                sizes="100vw"
+                className="object-contain object-bottom"
+              />
+            </div>
           </div>
         </div>
       </nav>

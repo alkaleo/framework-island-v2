@@ -186,20 +186,20 @@ export function Footer({ className }: FooterProps) {
                   </ul>
                 </div>
 
-                <div className="flex items-center gap-16">
+                <div className="grid grid-cols-2 items-center gap-8 sm:gap-16">
                   <Image
                     src="/images/badges/aws-partner.png"
                     alt="AWS Partner — Select Tier Services"
                     width={120}
                     height={120}
-                    className="h-64 w-64"
+                    className="aspect-square h-auto w-full max-w-64"
                   />
                   <Image
                     src="/images/badges/hubspot-for-startups-partner.png"
                     alt="HubSpot for Startups — Approved Partner"
                     width={120}
                     height={120}
-                    className="h-64 w-64"
+                    className="aspect-square h-auto w-full max-w-64"
                   />
                 </div>
               </div>

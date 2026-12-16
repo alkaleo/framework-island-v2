@@ -17,7 +17,7 @@ export function EditorialPage({ lead, art, faq, children }: {
   faq?: FaqItem[]
   children: ReactNode
 }) {
-  const Heading = art ? "text-h1" : "text-display"
+  const titleStyle = art ? "text-h1" : "text-display"
   const actions = art
     ? [{ label: "See how it works", href: "#process" }, { label: "Book a discovery call", href: contact.href }]
     : [{ label: "Build a company with us", href: company[0].href }, { label: "Learn more about us", href: company[4].href }]
@@ -27,13 +27,13 @@ export function EditorialPage({ lead, art, faq, children }: {
       <section className={cn(band, "grid items-center gap-32 bg-paper lg:rounded-md",
         art ? "lg:grid-cols-5 lg:gap-48" : "text-center")}>
         <div className={art ? "lg:col-span-3" : "mx-auto"}>
-          <h1 className={cn(Heading, "text-balance")}>
+          <h1 className={cn(titleStyle, "text-balance")}>
             {lead.title} <em className="block text-brand-primary">{lead.accent}</em>
           </h1>
           <p className={cn("mt-20 max-w-620 text-pretty text-body-lg text-text-secondary", !art && "mx-auto")}>{lead.description}</p>
           <div className={cn("mt-28 flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:gap-12", !art && "justify-center")}>
             {actions.map(({ label, href }, i) => (
-              <Button key={href} size="large" href={href} variant={i === Number(Boolean(art)) ? "fill" : "stroke"}
+              <Button key={href} size="large" href={href} variant={i === (art ? 1 : 0) ? "fill" : "stroke"}
                 className="w-full! sm:w-fit!" ctaName={label} ctaLocation="hero">{label}</Button>
             ))}
           </div>
