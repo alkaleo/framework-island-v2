@@ -1,28 +1,20 @@
+import { section, surface, grid, title } from "@/components/blocks/site-frame"
+import { GuideShelf } from "@/components/sections/resources/guide-shelf"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { ContentCard } from "@/components/cards/content-card"
 import { Button } from "@/components/ui/button"
-import { guides, homeContent } from "@/lib/editorial"
+import { homeContent } from "@/lib/editorial"
 import { company } from "@/lib/site-map"
 import { cn } from "@/lib/utils"
 import { ProjectSpotlight } from "./project-spotlight"
 
-const section = "w-full px-20 py-48 md:px-60 md:py-72 lg:py-120"
-const surface = "lg:rounded-lg"
-const grid = "grid gap-32 md:grid-cols-12"
-const title = "mb-32 text-h2 text-balance md:mb-48"
 const [studio, agency, , , about] = company
 
 const paths = [
   { ...agency, image: "/images/illustrations/03.webp", body: "Bring our engineers into your business to build a product or improve a workflow." },
   { ...studio, image: "/images/illustrations/04.webp", body: "Turn a problem you know firsthand into a software company with our team." },
 ]
-
-const guideImages = {
-  brain: "/images/hero/hero-platform.webp",
-  factory: "/images/illustrations/02.webp",
-  orbit: "/images/illustrations/08.webp",
-}
 
 function CityHero() {
   return (
@@ -65,15 +57,7 @@ export function HomeOverview() {
         </div>
       </section>
       <ProjectSpotlight className={cn(section, surface, grid, "items-center bg-brand-primary/5")} />
-      <section className={section}>
-        <h2 className={title}>Resources to become AI Native</h2>
-        <div className="grid gap-16 md:grid-cols-3 md:gap-32">
-          {guides.map(guide => (
-            <ContentCard key={guide.href} variant="illustrated" layout="guide" title={guide.title}
-              description={guide.body} href={guide.href} imageSrc={guideImages[guide.art]} />
-          ))}
-        </div>
-      </section>
+      <GuideShelf heading="Resources to become AI Native" />
       <section className={cn(section, surface, grid, "items-center bg-text-primary text-surface-primary")}>
         <div className="md:col-span-6">
           <h2 className="text-h2 text-balance">See Groundwork in action</h2>

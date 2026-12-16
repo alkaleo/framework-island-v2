@@ -22,7 +22,7 @@ const cardLinkClass =
   "block min-w-0 rounded-sm no-underline transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-primary"
 
 const gridClass =
-  "grid w-full grid-cols-1 gap-16 sm:grid-cols-2 md:grid-cols-3 md:gap-20"
+  "grid w-full grid-cols-1 gap-16 sm:grid-cols-2 md:grid-cols-3 md:gap-32"
 
 function GuideCover({
   imageSrc,
@@ -38,7 +38,7 @@ function GuideCover({
           src={imageSrc}
           alt={imageAlt}
           fill
-          className="object-cover"
+          className="object-cover grayscale"
           sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
@@ -48,11 +48,11 @@ function GuideCover({
 
 export function ResourcesTabs({ className, newsletters, only }: ResourcesTabsProps) {
   return (
-    <section className={cn("w-full px-20 py-48 md:px-60 md:py-120", className)}>
+    <section className={cn("w-full px-20 py-48 md:px-60 md:py-72 lg:py-96", className)}>
       <div className="flex w-full flex-col gap-48 md:gap-80">
         {(!only || only === "guides") && (
           <div id="guides" className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40">
-            <h2 className="text-h4 text-brand-primary">guides</h2>
+            <h2 className="text-h2 text-text-primary">Guides</h2>
             <div className={gridClass}>
               {resourcesGuideItems.map((item) => {
                 const cover = (
@@ -84,7 +84,7 @@ export function ResourcesTabs({ className, newsletters, only }: ResourcesTabsPro
             id="case-studies"
             className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
           >
-            <h2 className="text-h4 text-brand-primary">case studies</h2>
+            <h2 className="text-h2 text-text-primary">Case studies</h2>
             {resourcesCaseStudyItems.length > 0 ? (
               <div className={gridClass}>
                 {resourcesCaseStudyItems.map((item) => (
@@ -112,7 +112,7 @@ export function ResourcesTabs({ className, newsletters, only }: ResourcesTabsPro
             id="newsletters"
             className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
           >
-            <h2 className="text-h4 text-brand-primary">newsletters</h2>
+            <h2 className="text-h2 text-text-primary">FilterFM</h2>
             {newsletters.length > 0 ? (
               <div className={gridClass}>
                 {newsletters.map((item) => (
@@ -125,9 +125,9 @@ export function ResourcesTabs({ className, newsletters, only }: ResourcesTabsPro
                   >
                     <ContentCard
                       variant="blog"
-                      className="w-full"
-                      imageSrc={item.imageSrc}
-                      imageAlt={item.imageAlt}
+                      className="w-full [&_img]:grayscale"
+                      imageSrc="/images/illustrations/08.webp"
+                      imageAlt=""
                       date={item.date}
                       author={item.author}
                       title={item.title}
@@ -158,13 +158,13 @@ export function ResourcesTabs({ className, newsletters, only }: ResourcesTabsPro
             id="blog"
             className="flex w-full scroll-mt-32 flex-col gap-24 md:gap-40"
           >
-            <h2 className="text-h4 text-brand-primary">blogs</h2>
+            <h2 className="text-h2 text-text-primary">Articles</h2>
             <div className={gridClass}>
               {resourcesBlogItems.map((item) => (
                 <Link key={item.slug} href={item.href} className={cardLinkClass}>
                   <ContentCard
                     variant="blog"
-                    className="w-full"
+                    className="w-full [&_img]:grayscale"
                     imageSrc={item.imageSrc}
                     imageAlt={item.imageAlt}
                     date={item.date}

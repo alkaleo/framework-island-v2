@@ -9,9 +9,9 @@ export const metadata = pageMetadata(href)
 export default function Page() {
   return (
     <SectionPage href={href}>
-      <VentureList />
+      <VentureList className="bg-brand-primary/5 lg:rounded-lg [&_img]:grayscale" />
       <Equity />
-      <WorkWithUs />
+      <WorkWithUs className="border-t border-border" />
     </SectionPage>
   )
 }

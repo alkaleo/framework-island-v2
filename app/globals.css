@@ -20,12 +20,9 @@
 
   --color-border: #d5d3cb;
 
-  --color-ink: #0b3335;
-  --color-ink-raised: #143f41;
-  --color-sage: #e9f2df;
-  --color-sprout: #d7f58d;
-  --color-paper: #f4f2e9;
-  --color-pine: #263f38;
+  /* Accordion tracks share the same interpolation function. */
+  --grid-template-rows-collapsed: minmax(0, 0fr);
+  --grid-template-rows-expanded: minmax(0, 1fr);
 
   /* RADIUS */
   --radius-4: 4px;
@@ -285,17 +282,4 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
-
-
-
-@theme { --spacing-rule: 1px; }
-@layer components {
-  .drawing-grid {
-    background-image: linear-gradient(to right, currentColor var(--spacing-rule), transparent var(--spacing-rule)),
-                      linear-gradient(to bottom, currentColor var(--spacing-rule), transparent var(--spacing-rule));
-    background-size: var(--spacing-24) var(--spacing-24);
-    background-position: center;
-    mask-image: radial-gradient(ellipse, black, transparent 75%);
-  }
 }

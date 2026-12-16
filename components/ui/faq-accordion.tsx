@@ -1,4 +1,6 @@
-import { Plus } from "lucide-react"
+"use client"
+
+import { useId, useState } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -67,21 +69,44 @@ export function FaqAccordion({
 
         <div className={cn("flex flex-col divide-y divide-border border-t border-border", split && "lg:col-span-7")}>
           {items.map((item) => (
-            <details key={item.question} className={split ? "group py-12 md:py-16" : "group py-20 md:py-24"}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-16 text-body-lg text-text-primary marker:content-none">
-                {item.question}
-                <Plus
-                  className="h-20 w-20 shrink-0 text-brand-primary transition-transform duration-200 ease-out group-open:rotate-45"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-16 max-w-720 font-light text-body-md text-text-secondary">
-                {renderAnswer(item)}
-              </p>
-            </details>
+            <FaqRow key={item.question} item={item} split={split} />
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function FaqRow({ item, split }: { item: FaqItem; split: boolean }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const stroke = "absolute h-2 w-16 rounded-full bg-current"
+
+  return (
+    <div>
+      <h3>
+        <button type="button" aria-expanded={open} aria-controls={id}
+          onClick={() => setOpen(value => !value)}
+          className={cn(
+            "flex w-full cursor-pointer items-center justify-between gap-16 text-left text-body-lg transition-colors hover:text-brand-primary focus-visible:outline-brand-primary",
+            split ? "py-12 md:py-16" : "py-20 md:py-24",
+            open && "text-brand-primary"
+          )}>
+          {item.question}
+          <span aria-hidden className="relative grid size-20 shrink-0 place-items-center text-brand-primary">
+            <span className={stroke} />
+            <span className={cn(stroke, "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out", open ? "rotate-0" : "rotate-90")} />
+          </span>
+        </button>
+      </h3>
+      <div id={id} inert={!open} className={cn(
+        "grid motion-safe:transition-all motion-safe:duration-300 motion-safe:ease-in-out",
+        open ? "grid-rows-expanded opacity-100" : "grid-rows-collapsed opacity-0"
+      )}>
+        <div className="min-h-0 overflow-hidden">
+          <p className="max-w-720 pb-24 text-body-md text-text-secondary">{renderAnswer(item)}</p>
+        </div>
+      </div>
+    </div>
   )
 }

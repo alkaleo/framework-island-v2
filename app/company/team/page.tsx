@@ -8,8 +8,8 @@ export const metadata = pageMetadata(href)
 export default function Page() {
   return (
     <SectionPage href={href}>
-      <CompanyTeam />
-      <CompanyCulture />
+      <CompanyTeam className="[&_img]:grayscale" />
+      <CompanyCulture className="mb-48 md:mb-72" />
     </SectionPage>
   )
 }

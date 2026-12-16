@@ -9,7 +9,7 @@ export const metadata = pageMetadata(href)
 export default function Page() {
   return (
     <SectionPage href={href}>
-      <CompanyMission />
+      <CompanyMission className="bg-brand-primary/5 lg:rounded-lg" />
       <CompanyPrinciples />
       <Directory covers={["studio", "agency", "focus", "team"]} title="How we work" items={company.filter(item => item.href !== href)} />
     </SectionPage>
