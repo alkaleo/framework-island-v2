@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Image from "next/image"
+import { HeadingEnd } from "@/components/ui/heading-end"
 import { ArrowDown } from "lucide-react"
 
 import { Breadcrumb, type BreadcrumbItem } from "@/components/ui/breadcrumb"
@@ -516,9 +517,6 @@ function HeroTitle({
   title: string
   className?: string
 }) {
-  const hasTrailingDot = title.endsWith(".")
-  const cleanTitle = hasTrailingDot ? title.slice(0, -1) : title
-
   return (
     <h1
       className={cn(
@@ -526,10 +524,7 @@ function HeroTitle({
         className
       )}
     >
-      {cleanTitle}
-      {hasTrailingDot ? (
-        <span className="text-brand-secondary">.</span>
-      ) : null}
+      {title.endsWith(".") ? <HeadingEnd text={title} /> : title}
     </h1>
   )
 }

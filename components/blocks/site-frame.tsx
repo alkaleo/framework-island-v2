@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
+import { HeadingEnd } from "@/components/ui/heading-end"
 import { cn } from "@/lib/utils"
 import { Navigation } from "./navigation"
 import { Footer } from "./footer"
@@ -57,9 +58,9 @@ export function PageLead({ href, label, heading, accent, description, children }
       <div className="min-w-0 md:col-span-8 lg:col-span-7">
         <p className="mb-16 text-label uppercase tracking-wider text-brand-primary">{label}</p>
         <h1 className="text-h1 text-balance">
-          {heading.replace(/\.$/, accent ? "." : "")}
-          {accent && <> <span className="block text-brand-primary">{accent.replace(/\.$/, "")}</span></>}
-          <span className="text-brand-secondary">.</span>
+          {accent ? (
+            <>{heading}{" "}<span className="block text-brand-primary"><HeadingEnd text={accent} /></span></>
+          ) : <HeadingEnd text={heading} />}
         </h1>
         {description && <p className="mt-24 text-body-lg text-pretty">{description}</p>}
         {children}

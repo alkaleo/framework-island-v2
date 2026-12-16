@@ -1,6 +1,7 @@
 import { section, surface, grid, title } from "@/components/blocks/site-frame"
 import { GuideShelf } from "@/components/sections/resources/guide-shelf"
 import Image from "next/image"
+import { HeadingEnd } from "@/components/ui/heading-end"
 import { ArrowUpRight } from "lucide-react"
 import { ContentCard } from "@/components/cards/content-card"
 import { Button } from "@/components/ui/button"
@@ -22,7 +23,7 @@ function CityHero() {
       <div className="grid gap-24 px-20 md:grid-cols-12 md:gap-32 md:px-60">
         <h1 className="text-display text-balance md:col-span-full">
           {homeContent.title}{" "}
-          <span className="text-brand-primary xl:block">{homeContent.accent.replace(/\.$/, "")}<span className="text-brand-secondary">.</span></span>
+          <span className="text-brand-primary xl:block"><HeadingEnd text={homeContent.accent} /></span>
         </h1>
         <p className="text-body-lg text-pretty md:col-span-10 lg:col-span-8 xl:col-span-6">{homeContent.description}</p>
         <div className="flex flex-col gap-12 sm:flex-row md:col-span-full">

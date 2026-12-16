@@ -1,7 +1,3 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
-
 import { cn } from "@/lib/utils"
 
 import { TeamCard } from "@/components/cards/team-card"
@@ -34,55 +30,7 @@ const teamMembers = [
   },
 ] as const
 
-const REVEAL_STAGGER_MS = 90
-
 export function CompanyTeam({ className }: CompanyTeamProps) {
-  const gridRef = useRef<HTMLDivElement>(null)
-  const [reduceMotion, setReduceMotion] = useState(false)
-  const [cardsRevealed, setCardsRevealed] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-
-    const syncMotionPreference = () => {
-      const reduced = mq.matches
-      setReduceMotion(reduced)
-      if (reduced) setCardsRevealed(true)
-    }
-
-    syncMotionPreference()
-    mq.addEventListener("change", syncMotionPreference)
-
-    if (mq.matches) {
-      return () => mq.removeEventListener("change", syncMotionPreference)
-    }
-
-    const el = gridRef.current
-    if (!el) {
-      return () => mq.removeEventListener("change", syncMotionPreference)
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setCardsRevealed(true)
-            io.disconnect()
-            break
-          }
-        }
-      },
-      { root: null, rootMargin: "0px 0px -5% 0px", threshold: 0.08 },
-    )
-
-    io.observe(el)
-
-    return () => {
-      mq.removeEventListener("change", syncMotionPreference)
-      io.disconnect()
-    }
-  }, [])
-
   return (
     <section
       className={cn(
@@ -101,25 +49,10 @@ export function CompanyTeam({ className }: CompanyTeamProps) {
         </div>
 
         <div
-          ref={gridRef}
           className="flex flex-col gap-20 md:grid md:grid-cols-3 md:gap-32"
         >
-          {teamMembers.map((member, index) => (
-            <div
-              key={member.name}
-              className={cn(
-                "min-w-0 transition-[opacity,transform] duration-600 ease-out",
-                reduceMotion || cardsRevealed
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-100 opacity-0",
-              )}
-              style={{
-                transitionDelay:
-                  reduceMotion || !cardsRevealed
-                    ? "0ms"
-                    : `${index * REVEAL_STAGGER_MS}ms`,
-              }}
-            >
+          {teamMembers.map((member) => (
+            <div key={member.name} className="min-w-0">
               <TeamCard
                 name={member.name}
                 role={member.role}
