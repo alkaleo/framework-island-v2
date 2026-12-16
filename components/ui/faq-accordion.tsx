@@ -43,6 +43,7 @@ function renderAnswer(item: FaqItem) {
 }
 
 type FaqAccordionProps = {
+  split?: boolean
   eyebrow?: string
   heading?: string
   items: FaqItem[]
@@ -50,6 +51,7 @@ type FaqAccordionProps = {
 }
 
 export function FaqAccordion({
+  split = false,
   eyebrow = "FAQ",
   heading = "Common questions",
   items,
@@ -57,13 +59,13 @@ export function FaqAccordion({
 }: FaqAccordionProps) {
   return (
     <section className={cn("w-full px-20 py-48 md:px-60 md:py-120", className)}>
-      <div className="flex flex-col gap-24 md:gap-40">
-        <div className="flex flex-col gap-8">
-          <p className="text-body-md text-brand-primary">{eyebrow}</p>
+      <div className={split ? "grid gap-24 lg:grid-cols-12 lg:gap-32" : "flex flex-col gap-24 md:gap-40"}>
+        <div className={cn("flex flex-col gap-8", split && "lg:col-span-5")}>
+          {eyebrow && <p className="text-body-md text-brand-primary">{eyebrow}</p>}
           <h2 className="text-h2 text-text-primary">{heading}</h2>
         </div>
 
-        <div className="flex flex-col divide-y divide-border border-t border-border">
+        <div className={cn("flex flex-col divide-y divide-border border-t border-border", split && "lg:col-span-7")}>
           {items.map((item) => (
             <details key={item.question} className="group py-20 md:py-24">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-16 text-body-lg text-text-primary marker:content-none">

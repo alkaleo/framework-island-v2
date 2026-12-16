@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
 import Image from "next/image"
 
 import { cn } from "@/lib/utils"
@@ -51,13 +53,54 @@ type ContentCardTemplateWithImage = ContentCardTemplateBase & {
   iconSrc?: undefined
 }
 
+type IllustratedCardProps = {
+  variant: "illustrated"
+  layout: "path" | "guide"
+  imageSrc: string
+  title: string
+  description: string
+  href: string
+  className?: string
+}
+
 export type ContentCardProps =
+  | IllustratedCardProps
   | ContentCardPrincipleProps
   | ContentCardBlogProps
   | ContentCardTemplateWithIcon
   | ContentCardTemplateWithImage
 
 export function ContentCard(props: ContentCardProps) {
+  if (props.variant === "illustrated") {
+    const path = props.layout === "path"
+    return (
+      <Link href={props.href} className={cn(
+        "group flex min-w-0 gap-20 focus-visible:outline-brand-primary",
+        path ? "flex-col-reverse justify-end border-t border-border pt-24 lg:flex-row lg:items-center lg:justify-between lg:pt-40" : "flex-col",
+        props.className
+      )}>
+        <div className={cn("flex flex-col gap-12", !path && "order-last")}>
+          <div className="flex items-center justify-between gap-12">
+            <h3 className={cn(path ? "text-h3" : "text-h4", "transition-colors group-hover:text-brand-primary")}>{props.title}</h3>
+            {!path && <ArrowUpRight aria-hidden className="size-20 shrink-0 text-brand-primary" />}
+          </div>
+          <p className="text-body-md text-pretty text-text-secondary">{props.description}</p>
+          {path && (
+            <span className="mt-8 inline-flex items-center gap-8 text-body-md text-brand-primary">
+              Explore {props.title} <ArrowUpRight aria-hidden className="size-20 motion-safe:transition-transform group-hover:translate-x-2 group-hover:-translate-y-2" />
+            </span>
+          )}
+        </div>
+        <div className={cn("relative shrink-0 overflow-hidden", path
+          ? "h-140 w-full lg:size-160 xl:size-200"
+          : "h-180 rounded-sm bg-text-primary/3 lg:h-220")}>
+          <Image src={props.imageSrc} alt="" fill sizes={path ? "200px" : "240px"}
+            className={cn("object-contain mix-blend-multiply motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105", !path && "p-28")} />
+        </div>
+      </Link>
+    )
+  }
+
   if (props.variant === "principle") {
     const {
       number,
