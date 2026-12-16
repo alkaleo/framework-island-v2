@@ -1,3 +1,5 @@
+import { Details, Invitation } from "./field-guide"
+import { drafts } from "@/lib/drafts"
 import type { ReactNode } from "react"
 import { Footer } from "./footer"
 import { FooterBottom } from "./footer-bottom"
@@ -28,6 +30,7 @@ export function pageMetadata(href: string) {
 }
 
 export function SectionPage({ href, children }: { href: string; children: ReactNode }) {
+  const draft = drafts[href]
   const page = destination(href)
   const group = groups.find(item => href === item.href || href.startsWith(item.href + "/"))!
   const parent = href.slice(0, href.lastIndexOf("/"))
@@ -36,12 +39,14 @@ export function SectionPage({ href, children }: { href: string; children: ReactN
     <main className="min-h-screen bg-surface-primary text-text-primary">
       <div className="mx-auto max-w-1600 overflow-x-hidden px-0 lg:px-40">
         <Navigation />
-        <InnerPageHero variant="inner" title={page.label + "."}
-          eyebrow={href === group.href ? undefined : back.label}
-          description={page.description}
+        <InnerPageHero variant="inner" title={draft?.title ?? page.label + "."}
+          eyebrow={draft ? page.label : back.label}
+          description={draft?.description ?? page.description}
           imageSrc={illustrations[href] ?? illustrations[parent] ?? illustrations[group.href]}
           imageAlt="" />
+        {draft?.section && <Details data={draft.section} />}
         {children}
+        {draft?.cta && <Invitation data={draft.cta} />}
         {parent && (
           <nav aria-label="Parent page" className="px-20 pb-48 md:px-60 md:pb-60">
             <TextLink href={back.href}>Back to {back.label}</TextLink>

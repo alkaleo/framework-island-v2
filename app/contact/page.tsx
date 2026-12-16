@@ -1,3 +1,4 @@
+import { drafts } from "@/lib/drafts"
 import type { Metadata } from "next"
 import { Footer } from "@/components/blocks/footer"
 import { FooterBottom } from "@/components/blocks/footer-bottom"
@@ -19,8 +20,8 @@ export default function ContactPage() {
 
         <InnerPageHero
           variant="inner"
-          title="let's talk."
-          hideDescriptionOnMobile
+          title={drafts["/contact"].title}
+          description={drafts["/contact"].description}
           imageSrc="/images/hero/hero-contact.webp"
           imageAlt="Network illustration for contact and partnerships"
         />

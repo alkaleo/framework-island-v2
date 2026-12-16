@@ -1,16 +1,14 @@
-import { SectionPage, pageMetadata } from "@/components/blocks/section-page"
-import { Directory } from "@/components/sections/directory"
-import { PlatformCodeLayer } from "@/components/sections/platform/platform-layer"
-import { factory } from "@/components/sections/page-content"
+import { SolutionPage } from "@/components/blocks/editorial-page"
+import { factory } from "@/lib/editorial"
+import { products } from "@/lib/site-map"
 
-const href = "/solutions/software-factory"
-export const metadata = pageMetadata(href)
+const product = products[0]
+export const metadata = {
+  title: product.label,
+  description: factory.description,
+  alternates: { canonical: product.href },
+}
 
 export default function Page() {
-  return (
-    <SectionPage href={href}>
-      <Directory visual="process" title="From request to release" items={factory} />
-      <PlatformCodeLayer />
-    </SectionPage>
-  )
+  return <SolutionPage product="factory" />
 }

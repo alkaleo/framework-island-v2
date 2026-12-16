@@ -18,20 +18,20 @@ export const menu: MenuItem[] = [
     ...solutionsGroup,
     columns: [
       { title: "Solutions", links: [
-        { ...factory, hint: "Build custom applications" },
-        { ...brain, hint: "Connect team knowledge" },
+        { ...factory, hint: "Plan, build, and ship software" },
+        { ...brain, hint: "Give AI shared context" },
       ] },
       { title: "Get started", links: [
         { ...cases, hint: "See client projects" },
         { ...checklists, hint: "Assess AI readiness" },
       ] },
     ],
-    feature: { label: "Explore the platform", href: "/platform", image: "/images/hero/hero-platform.webp" },
+    feature: { label: "Explore Groundwork", href: "/groundwork", image: "/images/hero/hero-groundwork.webp" },
   },
   {
     ...companyGroup,
     columns: [
-      { title: "Company", links: [about, team, studio, agency] },
+      { title: "Company", links: [studio, agency, team, about] },
       { title: focus.label, links: areas },
     ],
     feature: { label: "Explore focus areas", href: focus.href, image: "/images/hero/hero-city.webp" },
@@ -39,8 +39,8 @@ export const menu: MenuItem[] = [
   {
     ...resourcesGroup,
     columns: [
-      { title: "Learn", links: [cases, research, checklists] },
-      { title: "Follow along", links: [blogs, newsletters, videos] },
+      { title: "Learn", links: [videos, cases, research] },
+      { title: "Tools and updates", links: [checklists, blogs, newsletters] },
     ],
     feature: { label: "The Framework Island Experiment", href: "/resources/blog/the-framework-island-experiment", image: "/images/blog/the-framework-island-experiment.webp" },
   },

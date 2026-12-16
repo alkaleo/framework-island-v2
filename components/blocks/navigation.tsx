@@ -117,7 +117,7 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
   }, [mobileMenuOpen])
 
   return (
-    <div className={cn("relative min-h-72 lg:min-h-80", className)}>
+    <div className={cn("relative z-30 min-h-72 lg:min-h-80", className)}>
       <nav aria-label="Primary navigation" className="w-full bg-surface-primary">
         <div className="relative z-20 flex w-full shrink-0 items-center justify-between gap-16 bg-surface-primary px-20 py-16 lg:h-80 lg:px-60 lg:py-0">
           <Link href={logo.href} aria-label={logo.ariaLabel} className="shrink-0">
@@ -135,11 +135,11 @@ function NavigationContent({ className, pathname }: NavigationProps & { pathname
             <NavigationLinks links={navigationItems} />
           </div>
 
-          <div className="hidden lg:absolute lg:right-60 lg:top-1/2 lg:flex lg:-translate-y-1/2">
+          <div className="ml-auto hidden sm:flex lg:absolute lg:right-60 lg:top-1/2 lg:flex lg:-translate-y-1/2">
             <Button
               href={contact.href}
               size="small"
-              variant="fill"
+              variant="stroke"
               aria-label={isGroundwork ? "Get in touch" : contact.label}
               ctaName="contact"
               ctaLocation="navigation_desktop"

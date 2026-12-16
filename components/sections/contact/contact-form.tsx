@@ -14,7 +14,7 @@ export type { ContactFormPayload } from "@/lib/contact"
 const PARTNERSHIP_OPTIONS: DropdownOption[] = [
   { label: "Build something new", value: "Build something new" },
   {
-    label: "Help me existing company scale",
+    label: "Help my existing company scale",
     value: "Help me existing company scale",
   },
   {
@@ -237,7 +237,7 @@ export function ContactForm({
         </div>
 
         <TextField
-          label="Email Address"
+          label="Work email"
           name="email"
           type="email"
           value={email}
@@ -304,7 +304,7 @@ export function ContactForm({
               onChange={(e) => setNote(e.target.value)}
               aria-invalid={errors.note ? true : undefined}
               aria-describedby={errors.note ? "contact-note-error" : undefined}
-              className="min-h-[120px] min-w-0 flex-1 resize-y border-0 bg-transparent text-body-md text-text-primary outline-none placeholder:text-text-secondary"
+              className="min-h-120 min-w-0 flex-1 resize-y border-0 bg-transparent text-body-md text-text-primary outline-none placeholder:text-text-secondary"
               placeholder="Tell us about your project or idea…"
             />
           </div>
@@ -339,7 +339,7 @@ export function ContactForm({
             ctaName="contact"
             ctaLocation={ctaLocation}
           >
-            {isSubmitting ? "Sending…" : "Lets build momentum!"}
+            {isSubmitting ? "Sending…" : "Send inquiry"}
           </Button>
         </div>
       </form>
