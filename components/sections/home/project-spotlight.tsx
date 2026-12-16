@@ -12,7 +12,7 @@ export function ProjectSpotlight({ className }: { className?: string }) {
 
   return (
     <section className={className} aria-label="Partner projects">
-      <div className="lg:col-span-5">
+      <div className="md:col-span-6 lg:col-span-5">
         <h2 className="text-h2">What we’ve built</h2>
         <div aria-live="polite" className="mt-28 md:mt-40">
           <p className="text-label uppercase tracking-wider text-brand-primary">{project.industry}</p>
@@ -32,8 +32,8 @@ export function ProjectSpotlight({ className }: { className?: string }) {
           <span className="ml-8 text-body-sm tabular-nums text-text-secondary">{index + 1} / {partners.length}</span>
         </div>
       </div>
-      <div className="relative aspect-video overflow-hidden rounded-xs border border-text-primary/10 bg-surface-primary lg:col-span-7">
-        <Image src={project.image} alt={project.name + " dashboard"} fill sizes="(min-width: 1024px) 50vw, 100vw"
+      <div className="relative aspect-video overflow-hidden rounded-xs border border-text-primary/10 bg-surface-primary md:col-span-6 lg:col-span-7">
+        <Image key={project.image} src={project.image} alt={project.name + " dashboard"} fill sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover object-top grayscale" />
       </div>
     </section>

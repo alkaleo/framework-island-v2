@@ -7,9 +7,9 @@ import { company } from "@/lib/site-map"
 import { cn } from "@/lib/utils"
 import { ProjectSpotlight } from "./project-spotlight"
 
-const section = "w-full px-20 py-48 md:px-60 md:py-120"
+const section = "w-full px-20 py-48 md:px-60 md:py-72 lg:py-120"
 const surface = "lg:rounded-lg"
-const grid = "grid gap-32 lg:grid-cols-12"
+const grid = "grid gap-32 md:grid-cols-12"
 const title = "mb-32 text-h2 text-balance md:mb-48"
 const [studio, agency, , , about] = company
 
@@ -26,7 +26,7 @@ const guideImages = {
 
 function CityHero() {
   return (
-    <section className={cn(surface, "flex min-h-640 flex-col justify-between overflow-hidden bg-brand-primary/5 pt-48 md:min-h-720 md:pt-80 lg:pt-96")}>
+    <section className={cn(surface, "flex min-h-720 flex-col justify-between overflow-hidden bg-brand-primary/5 pt-48 md:pt-80 lg:pt-96")}>
       <div className="grid gap-24 px-20 md:grid-cols-12 md:gap-32 md:px-60">
         <h1 className="text-display text-balance md:col-span-full">
           {homeContent.title}{" "}
@@ -67,7 +67,7 @@ export function HomeOverview() {
       <ProjectSpotlight className={cn(section, surface, grid, "items-center bg-brand-primary/5")} />
       <section className={section}>
         <h2 className={title}>Resources to become AI Native</h2>
-        <div className="grid gap-32 md:grid-cols-3">
+        <div className="grid gap-16 md:grid-cols-3 md:gap-32">
           {guides.map(guide => (
             <ContentCard key={guide.href} variant="illustrated" layout="guide" title={guide.title}
               description={guide.body} href={guide.href} imageSrc={guideImages[guide.art]} />
@@ -75,14 +75,14 @@ export function HomeOverview() {
         </div>
       </section>
       <section className={cn(section, surface, grid, "items-center bg-text-primary text-surface-primary")}>
-        <div className="lg:col-span-6">
+        <div className="md:col-span-6">
           <h2 className="text-h2 text-balance">See Groundwork in action</h2>
           <p className="mt-20 text-body-lg text-pretty">Groundwork pairs a company brain that gives AI your team’s context safely with a harness that guides and checks how it works.</p>
           <Button href="/groundwork" size="large" variant="strokeAccent" className="mt-32">
             Explore Groundwork <ArrowUpRight aria-hidden className="ml-8 size-20" />
           </Button>
         </div>
-        <div className="relative h-260 md:h-360 lg:col-span-5 lg:col-start-8">
+        <div className="relative h-260 md:h-300 md:col-span-6 lg:h-360 lg:col-span-5 lg:col-start-8">
           <Image src="/images/hero/hero-groundwork.webp" alt="" fill sizes="(max-width: 768px) 260px, 360px" className="object-contain mix-blend-lighten" />
         </div>
       </section>

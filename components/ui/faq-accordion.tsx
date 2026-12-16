@@ -58,7 +58,7 @@ export function FaqAccordion({
   className,
 }: FaqAccordionProps) {
   return (
-    <section className={cn("w-full px-20 py-48 md:px-60 md:py-120", className)}>
+    <section className={cn("w-full px-20 py-48 md:px-60", split ? "md:py-72 lg:py-120" : "md:py-120", className)}>
       <div className={split ? "grid gap-24 lg:grid-cols-12 lg:gap-32" : "flex flex-col gap-24 md:gap-40"}>
         <div className={cn("flex flex-col gap-8", split && "lg:col-span-5")}>
           {eyebrow && <p className="text-body-md text-brand-primary">{eyebrow}</p>}
@@ -67,7 +67,7 @@ export function FaqAccordion({
 
         <div className={cn("flex flex-col divide-y divide-border border-t border-border", split && "lg:col-span-7")}>
           {items.map((item) => (
-            <details key={item.question} className="group py-20 md:py-24">
+            <details key={item.question} className={split ? "group py-12 md:py-16" : "group py-20 md:py-24"}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-16 text-body-lg text-text-primary marker:content-none">
                 {item.question}
                 <Plus

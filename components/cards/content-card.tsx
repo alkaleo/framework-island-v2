@@ -75,16 +75,16 @@ export function ContentCard(props: ContentCardProps) {
     const path = props.layout === "path"
     return (
       <Link href={props.href} className={cn(
-        "group flex min-w-0 gap-20 focus-visible:outline-brand-primary",
-        path ? "flex-col-reverse justify-end border-t border-border pt-24 lg:flex-row lg:items-center lg:justify-between lg:pt-40" : "flex-col",
+        "group relative flex min-w-0 gap-20 focus-visible:outline-brand-primary",
+        path ? "flex-col border-t border-border pt-20 sm:flex-col-reverse sm:justify-end lg:flex-row lg:items-center lg:justify-between lg:pt-40" : "items-center border-t border-border pt-16 md:flex-col md:items-stretch md:border-0 md:pt-0",
         props.className
       )}>
-        <div className={cn("flex flex-col gap-12", !path && "order-last")}>
-          <div className="flex items-center justify-between gap-12">
+        <div className={cn("flex flex-col gap-12", !path && "flex-1 md:order-last")}>
+          <div className={cn("flex items-center justify-between gap-12", path && "min-h-56 pr-80 sm:min-h-0 sm:pr-0")}>
             <h3 className={cn(path ? "text-h3" : "text-h4", "transition-colors group-hover:text-brand-primary")}>{props.title}</h3>
             {!path && <ArrowUpRight aria-hidden className="size-20 shrink-0 text-brand-primary" />}
           </div>
-          <p className="text-body-md text-pretty text-text-secondary">{props.description}</p>
+          <p className={cn("text-body-md text-pretty text-text-secondary", !path && "hidden md:block")}>{props.description}</p>
           {path && (
             <span className="mt-8 inline-flex items-center gap-8 text-body-md text-brand-primary">
               Explore {props.title} <ArrowUpRight aria-hidden className="size-20 motion-safe:transition-transform group-hover:translate-x-2 group-hover:-translate-y-2" />
@@ -92,10 +92,10 @@ export function ContentCard(props: ContentCardProps) {
           )}
         </div>
         <div className={cn("relative shrink-0 overflow-hidden", path
-          ? "h-140 w-full lg:size-160 xl:size-200"
-          : "h-180 rounded-sm bg-text-primary/3 lg:h-220")}>
+          ? "absolute! right-0 top-16 size-64 sm:relative! sm:top-auto sm:h-140 sm:w-full lg:size-160 xl:size-200"
+          : "size-64 rounded-xs md:h-180 md:w-full md:rounded-sm md:bg-text-primary/3 lg:h-220")}>
           <Image src={props.imageSrc} alt="" fill sizes={path ? "200px" : "240px"}
-            className={cn("object-contain mix-blend-multiply motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105", !path && "p-28")} />
+            className={cn("object-contain mix-blend-multiply motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105", !path && "md:p-20 lg:p-28")} />
         </div>
       </Link>
     )
