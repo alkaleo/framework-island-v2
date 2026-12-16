@@ -12,6 +12,14 @@
   --tracking-heading: -0.02em;
   --tracking-display: -0.035em;
 
+  --text-home-title: clamp(44px, 5.25vw, 84px);
+  --text-home-title--line-height: 1.08;
+  --text-home-title--font-weight: var(--font-weight-heading);
+  --text-home-title--letter-spacing: var(--tracking-display);
+  --text-home-lead: clamp(20px, 1.6vw, 24px);
+  --text-home-lead--line-height: 1.45;
+  --text-home-lead--font-weight: 300;
+
   /* MOTION */
   --ease-section: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-section: 520ms;

@@ -21,11 +21,11 @@ function CityHero() {
   return (
     <section className={cn(surface, "flex min-h-720 flex-col justify-between overflow-hidden bg-brand-primary/5 pt-48 md:pt-80 lg:pt-96")}>
       <div className="grid gap-24 px-20 md:grid-cols-12 md:gap-32 md:px-60">
-        <h1 className="text-display text-balance md:col-span-full">
+        <h1 className="text-home-title text-balance md:col-span-full">
           {homeContent.title}{" "}
           <span className="text-brand-primary xl:block"><HeadingEnd text={homeContent.accent} /></span>
         </h1>
-        <p className="text-body-lg text-pretty md:col-span-10 lg:col-span-8 xl:col-span-6">{homeContent.description}</p>
+        <p className="text-home-lead text-pretty md:col-span-11 lg:col-span-9 xl:col-span-7">{homeContent.description}</p>
         <div className="flex flex-col gap-12 sm:flex-row md:col-span-full">
           <Button size="large" href={studio.href} className="w-full! sm:w-fit!" ctaLocation="hero" ctaName="Build a company with us">
             Build a company with us

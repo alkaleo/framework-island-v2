@@ -4,7 +4,7 @@ import { FaqAccordion } from "@/components/ui/faq-accordion"
 import { brain, factory } from "@/lib/editorial"
 import { contact, products } from "@/lib/site-map"
 import { PageLead, SiteFrame } from "./site-frame"
-import { Details } from "./field-guide"
+import { SolutionSections } from "./solution-sections"
 
 export function SolutionPage({ product }: { product: "brain" | "factory" }) {
   const software = product === "factory"
@@ -19,10 +19,7 @@ export function SolutionPage({ product }: { product: "brain" | "factory" }) {
           <Button size="large" href="#process" variant="stroke" className="w-full! sm:w-fit!">See how it works</Button>
         </div>
       </PageLead>
-      <Details data={data.intro} mode={software ? "cards" : "list"} />
-      <Details data={data.steps} mode="process" />
-      {software && <Details data={factory.together} />}
-      <Details data={data.difference} mode={software ? "difference" : "cards"} />
+      <SolutionSections product={product} />
       {software && <FaqSchema items={factory.faq} />}
       {software && <FaqAccordion split items={factory.faq} eyebrow="" />}
     </SiteFrame>

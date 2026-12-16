@@ -146,7 +146,7 @@ export const brain = {
     ]
   },
   "steps": {
-    "title": "How company brain works",
+    "title": "How Company Brain works",
     "items": [
       {
         "title": "Connect the tools where work happens",
