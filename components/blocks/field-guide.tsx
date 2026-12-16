@@ -8,8 +8,8 @@ type Mode = "cards" | "list" | "process" | "difference"
 
 export function Details({ data, mode = "cards" }: { data: Collection; mode?: Mode }) {
   const process = mode === "process"
-  const split = process || mode === "list"
-  const columns = data.items.length === 2 ? "md:grid-cols-2" : "lg:grid-cols-3"
+  const split = process
+  const columns = data.items.length === 2 || mode === "list" ? "md:grid-cols-2" : "lg:grid-cols-3"
   const List = process ? "ol" : "ul"
 
   return (
@@ -23,7 +23,8 @@ export function Details({ data, mode = "cards" }: { data: Collection; mode?: Mod
           <li key={name} className={cn("border-t pt-24",
             process ? "grid grid-cols-12 gap-12 border-surface-primary/25" : "border-border",
             split && "pb-24 last:pb-0",
-            mode === "difference" && i === data.items.length - 1 && "lg:col-span-2")}>
+            mode === "list" && i === data.items.length - 1 && "md:col-span-2",
+            data.items.length === 5 && !split && mode !== "list" && i === data.items.length - 1 && "lg:col-span-2")}>
             {process && <span className="text-body-lg text-brand-secondary">{String(i + 1).padStart(2, "0")}</span>}
             <div className={process ? "col-span-11 pl-8" : undefined}>
               <h3 className="text-h4 text-balance">{name}</h3>

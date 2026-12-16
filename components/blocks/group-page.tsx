@@ -27,11 +27,11 @@ export function GroupPage({ category }: { category: Category }) {
   return (
     <SiteFrame>
       <PageLead href={group.href} label={group.label} heading={draft.title} description={draft.description} />
-      <section className={cn(section, grid)}>
+      <section className={cn(section, grid, "items-start")}>
         <h2 className="text-h2 text-balance md:col-span-5">{draft.heading}</h2>
         <div className="md:col-span-7">
           {links.map(({ label, href }, i) => (
-            <Link key={href} href={href} className="group flex items-center justify-between gap-20 border-t border-border py-24 last:border-b hover:text-brand-primary">
+            <Link key={href} href={href} className="group flex items-center justify-between gap-20 border-t border-border py-16 last:border-b hover:text-brand-primary">
               <div>
                 <h3 className="text-h3">{label}</h3>
                 <p className="mt-8 text-body-md text-pretty text-text-secondary">{descriptions[i]}</p>

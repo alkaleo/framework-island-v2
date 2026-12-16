@@ -1,5 +1,6 @@
+import { ContentCard } from "@/components/cards/content-card"
 import { SideCard } from "@/components/cards/side-card"
-import { VisualPlaceholder, type VisualKey } from "@/components/blocks/visual-placeholder"
+import { engraving, VisualPlaceholder, type VisualKey } from "@/components/blocks/visual-placeholder"
 import type { Destination } from "@/lib/site-map"
 import { cn } from "@/lib/utils"
 
@@ -21,6 +22,10 @@ export function Directory({ title, items, visual, covers }: DirectoryProps) {
           <div className={visual ? "flex flex-col justify-center gap-24" : "contents"}>
             {items.map(({ label, description, href }, index) => {
               const cover = covers?.[index]
+              if (cover && href) {
+                return <ContentCard key={href} variant="illustrated" layout="path" title={label}
+                  imageSrc={engraving(cover)} description={description} href={href} />
+              }
               return (
                 <div key={label} className="flex min-w-0 flex-col gap-20">
                   {cover && <VisualPlaceholder visual={cover} />}

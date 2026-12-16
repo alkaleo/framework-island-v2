@@ -32,7 +32,7 @@ const artwork: Record<string, string> = {
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto max-w-1600 bg-surface-primary text-text-primary lg:px-40">
+    <main className="mx-auto w-full max-w-1600 bg-surface-primary text-text-primary lg:px-40">
       <Navigation />
       {children}
       <Footer />
@@ -53,12 +53,12 @@ type PageLeadProps = {
 export function PageLead({ href, label, heading, accent, description, children }: PageLeadProps) {
   const image = artwork[href] ?? artwork["/company/focus-areas"]
   return (
-    <section className={cn(section, surface, grid, "items-center bg-brand-primary/5 md:min-h-560 lg:min-h-680")}>
+    <section className={cn(section, surface, grid, "items-center min-h-600 bg-brand-primary/5 lg:min-h-720")}>
       <div className="min-w-0 md:col-span-8 lg:col-span-7">
         <p className="mb-16 text-label uppercase tracking-wider text-brand-primary">{label}</p>
         <h1 className="text-h1 text-balance">
           {heading.replace(/\.$/, accent ? "." : "")}
-          {accent && <> <span className="text-brand-primary">{accent.replace(/\.$/, "")}</span></>}
+          {accent && <> <span className="block text-brand-primary">{accent.replace(/\.$/, "")}</span></>}
           <span className="text-brand-secondary">.</span>
         </h1>
         {description && <p className="mt-24 text-body-lg text-pretty">{description}</p>}
