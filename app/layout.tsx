@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Newsreader, Lexend } from "next/font/google";
+import { Poppins, Lexend } from "next/font/google";
 import { ChatGptPixelPageView } from "@/components/chatgpt-pixel-page-view";
 import { MetaPixelPageView } from "@/components/meta-pixel-page-view";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import PostHogPageView from "@/components/posthog-page-view";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const poppins = Poppins({
   variable: "--font-editorial",
-  weight: "400",
+  weight: "500",
   subsets: ["latin"],
   display: "swap",
 });
@@ -167,7 +167,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lexend.variable} ${newsreader.variable} h-full antialiased`}>
+    <html lang="en" className={`${lexend.variable} ${poppins.variable} h-full antialiased`}>
       <head>
         {/* Google Tag Manager */}
         <script
