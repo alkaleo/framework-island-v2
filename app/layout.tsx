@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Instrument_Serif, Lexend } from "next/font/google";
+import { Newsreader, Lexend } from "next/font/google";
 import { ChatGptPixelPageView } from "@/components/chatgpt-pixel-page-view";
 import { MetaPixelPageView } from "@/components/meta-pixel-page-view";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import PostHogPageView from "@/components/posthog-page-view";
 import "./globals.css";
 
-const instrument = Instrument_Serif({
+const newsreader = Newsreader({
   variable: "--font-editorial",
   weight: "400",
   subsets: ["latin"],
@@ -167,7 +167,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lexend.variable} ${instrument.variable} h-full antialiased`}>
+    <html lang="en" className={`${lexend.variable} ${newsreader.variable} h-full antialiased`}>
       <head>
         {/* Google Tag Manager */}
         <script
