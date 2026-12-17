@@ -205,28 +205,28 @@
 
   @media (min-width: 768px) {
     .text-display {
-      font-size: 84px;
-      line-height: 92px;
+      font-size: clamp(52px, 7vw, 84px);
+      line-height: calc(1em + 8px);
     }
 
     .text-h1 {
-      font-size: 76px;
-      line-height: 82px;
+      font-size: clamp(46px, 6.4vw, 76px);
+      line-height: calc(1em + 6px);
     }
 
     .text-h2 {
-      font-size: 60px;
-      line-height: 66px;
+      font-size: clamp(40px, 5.25vw, 60px);
+      line-height: calc(1em + 6px);
     }
 
     .text-h3 {
-      font-size: 40px;
-      line-height: 46px;
+      font-size: clamp(32px, 3.6vw, 40px);
+      line-height: calc(1em + 6px);
     }
 
     .text-h4 {
-      font-size: 30px;
-      line-height: 36px;
+      font-size: clamp(24px, 2.7vw, 30px);
+      line-height: calc(1em + 6px);
     }
   }
 
