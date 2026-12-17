@@ -134,7 +134,7 @@
 
 @layer utilities {
   :is(.text-home-title, .text-display, .text-h1, .text-h2, .text-h3, .text-h4) {
-    font-family: var(--font-editorial), var(--font-sans), sans-serif;
+    font-family: var(--font-editorial, var(--font-pop)), var(--font-sans), sans-serif;
   }
 
   /* DISPLAY */
@@ -323,5 +323,119 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-section-enter] {
     animation: section-enter var(--duration-section) var(--ease-section);
+  }
+}
+
+@layer utilities {
+  html:has(#type-preview option[value="Instrument Serif"]:checked) {
+    --font-editorial: var(--font-compact);
+    --font-weight-heading: 400;
+    --tracking-heading: -0.01em;
+    --tracking-display: -0.02em;
+
+    --text-home-title: clamp(52px, 6.4vw, 100px);
+    --text-home-title--line-height: 1.02;
+    --text-home-title--font-weight: var(--font-weight-heading);
+    --text-home-title--letter-spacing: var(--tracking-display);
+
+    .text-display {
+      font-size: 48px;
+      line-height: 50px;
+    }
+    .text-h1 {
+      font-size: 44px;
+      line-height: 48px;
+    }
+    .text-h2 {
+      font-size: 38px;
+      line-height: 44px;
+    }
+    .text-h3 {
+      font-size: 28px;
+      line-height: 36px;
+    }
+    .text-h4 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+    @media (min-width: 768px) {
+      .text-display {
+        font-size: 76px;
+        line-height: 82px;
+      }
+      .text-h1 {
+        font-size: 68px;
+        line-height: 70px;
+      }
+      .text-h2 {
+        font-size: 48px;
+        line-height: 58px;
+      }
+      .text-h3 {
+        font-size: 34px;
+        line-height: 40px;
+      }
+      .text-h4 {
+        font-size: 28px;
+        line-height: 36px;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  html:has(#type-preview option[value="Newsreader"]:checked) {
+    --font-editorial: var(--font-reader);
+    --font-weight-heading: 400;
+    --tracking-heading: -0.02em;
+    --tracking-display: var(--tracking-heading);
+
+    --text-home-title: clamp(52px, 6vw, 96px);
+    --text-home-title--line-height: 1.08;
+    --text-home-title--font-weight: var(--font-weight-heading);
+    --text-home-title--letter-spacing: var(--tracking-display);
+
+    .text-display {
+      font-size: 52px;
+      line-height: 58px;
+    }
+    .text-h1 {
+      font-size: 46px;
+      line-height: 52px;
+    }
+    .text-h2 {
+      font-size: 40px;
+      line-height: 46px;
+    }
+    .text-h3 {
+      font-size: 32px;
+      line-height: 38px;
+    }
+    .text-h4 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+    @media (min-width: 768px) {
+      .text-display {
+        font-size: clamp(52px, 7vw, 84px);
+        line-height: calc(1em + 8px);
+      }
+      .text-h1 {
+        font-size: clamp(46px, 6.4vw, 76px);
+        line-height: calc(1em + 6px);
+      }
+      .text-h2 {
+        font-size: clamp(40px, 5.25vw, 60px);
+        line-height: calc(1em + 6px);
+      }
+      .text-h3 {
+        font-size: clamp(32px, 3.6vw, 40px);
+        line-height: calc(1em + 6px);
+      }
+      .text-h4 {
+        font-size: clamp(24px, 2.7vw, 30px);
+        line-height: calc(1em + 6px);
+      }
+    }
   }
 }

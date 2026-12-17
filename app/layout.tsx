@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Poppins, Lexend } from "next/font/google";
+import { Poppins, Lexend, Newsreader, Instrument_Serif } from "next/font/google";
 import { ChatGptPixelPageView } from "@/components/chatgpt-pixel-page-view";
 import { MetaPixelPageView } from "@/components/meta-pixel-page-view";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import PostHogPageView from "@/components/posthog-page-view";
+import TypePreview from "@/components/type-preview";
 import "./globals.css";
 
+const compact = Instrument_Serif({ variable: "--font-compact", weight: "400", subsets: ["latin"] });
+const reader = Newsreader({ variable: "--font-reader", weight: "400", subsets: ["latin"] });
+
 const poppins = Poppins({
-  variable: "--font-editorial",
+  variable: "--font-pop",
   weight: "500",
   subsets: ["latin"],
   display: "swap",
@@ -167,7 +171,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lexend.variable} ${poppins.variable} h-full antialiased`}>
+    <html lang="en" className={`${lexend.variable} ${poppins.variable} ${compact.variable} ${reader.variable} h-full antialiased`}>
       <head>
         {/* Google Tag Manager */}
         <script
@@ -215,6 +219,7 @@ export default function RootLayout({
           <MetaPixelPageView />
           <ChatGptPixelPageView />
           {children}
+        <TypePreview />
         </PostHogProvider>
         <Script
           id="hs-script-loader"
